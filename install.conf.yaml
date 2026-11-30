@@ -39,4 +39,10 @@
   - [ ~/claude_stuff/scripts/ensure-claude-mem.sh || true, Bootstrapping claude-mem ]
   - [ ~/claude_stuff/scripts/ensure-sync-cron.sh || true, Installing sync cron ]
   - [ ~/claude_stuff/scripts/link-skills.sh || true, Linking distilled skills ]
+  # Last, and NOT '|| true': every step above is best-effort, so the install cannot
+  # otherwise tell you it did nothing. This reports what is missing and what to do.
+  - command: bash claude/check-install.sh
+    description: Checking the install
+    stdout: true
+    stderr: true
 
